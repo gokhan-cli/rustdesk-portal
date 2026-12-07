@@ -1,3 +1,5 @@
+**English** | [Türkçe](README.tr.md)
+
 # rustdesk-portal
 
 Login portal, monitoring and hardening for a self-hosted
