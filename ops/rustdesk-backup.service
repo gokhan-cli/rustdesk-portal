@@ -1,0 +1,10 @@
+[Unit]
+Description=Encrypted RustDesk portal and server backup
+
+[Service]
+Type=oneshot
+ExecStart=/opt/rustdesk-portal/backup.sh
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/backups/rustdesk /var/lib/rustdesk-portal /var/lib/rustdesk-api/data /var/lib/rustdesk-server

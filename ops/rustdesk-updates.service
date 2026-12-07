@@ -1,0 +1,16 @@
+[Unit]
+Description=Check GitHub for new RustDesk releases and report to Telegram
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+EnvironmentFile=-/etc/rustdesk-telegram/telegram.env
+ExecStart=/opt/rustdesk-portal/ops/updates.py
+StateDirectory=rustdesk-updates
+StateDirectoryMode=0700
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true

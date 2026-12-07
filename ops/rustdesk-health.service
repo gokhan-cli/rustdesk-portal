@@ -1,0 +1,13 @@
+[Unit]
+Description=RustDesk server health check with Telegram alerts
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/rustdesk-telegram/telegram.env
+ExecStart=/opt/rustdesk-portal/ops/health.py
+StateDirectory=rustdesk-health
+StateDirectoryMode=0700
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true

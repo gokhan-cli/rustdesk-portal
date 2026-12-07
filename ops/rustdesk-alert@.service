@@ -1,0 +1,11 @@
+[Unit]
+Description=Telegram alert for failed unit %i
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/rustdesk-telegram/telegram.env
+ExecStart=/opt/rustdesk-portal/ops/alert.sh %i
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true

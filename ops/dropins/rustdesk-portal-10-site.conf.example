@@ -1,0 +1,4 @@
+# Copy to /etc/systemd/system/rustdesk-portal.service.d/10-site.conf and set
+# your portal's public origin. PORTAL_RP_ID (WebAuthn) defaults to its host.
+[Service]
+Environment=PORTAL_ORIGINS=https://rd.example.com

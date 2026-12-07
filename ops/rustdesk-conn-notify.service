@@ -1,0 +1,21 @@
+[Unit]
+Description=Telegram notifications for RustDesk sessions
+After=rustdesk-api.service
+
+[Service]
+User=rustdesk-api
+Group=rustdesk-api
+EnvironmentFile=-/etc/rustdesk-telegram/telegram.env
+ExecStart=/opt/rustdesk-portal/ops/conns.py
+StateDirectory=rustdesk-conn-notify
+StateDirectoryMode=0700
+Restart=always
+RestartSec=10
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+ReadWritePaths=/var/lib/rustdesk-api/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=RustDesk portal authentication service
+After=network.target
+
+[Service]
+User=rustdesk-portal
+Group=rustdesk-portal
+WorkingDirectory=/opt/rustdesk-portal
+StateDirectory=rustdesk-portal
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/rustdesk-portal/venv/bin/uvicorn app:app --host 127.0.0.1 --port 8088 --workers 1 --no-server-header --no-access-log
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target
